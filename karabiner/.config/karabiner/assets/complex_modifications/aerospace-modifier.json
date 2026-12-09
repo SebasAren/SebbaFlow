@@ -1,0 +1,25 @@
+{
+  "title": "AeroSpace modifier",
+  "rules": [
+    {
+      "description": "Right Command acts as Ctrl+Option (the AeroSpace modifier layer)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "right_command",
+            "modifiers": {
+              "optional": ["any"]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_control",
+              "modifiers": ["left_option"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

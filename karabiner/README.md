@@ -1,6 +1,6 @@
 # Karabiner-Elements (macOS)
 
-Keyboard remapping for macOS. Three things live here:
+Keyboard remapping for macOS. Four things live here:
 
 - **`caps-lock.json`** — caps_lock acts as control when held with another key,
   escape when tapped alone. The Linux side of this repo gets that from the
@@ -8,6 +8,10 @@ Keyboard remapping for macOS. Three things live here:
 - **`kitty-hotkey.json`** — `Ctrl+Alt+T` opens kitty, the GNOME terminal hotkey
   reproduced on macOS. There is no built-in "global shortcut launches an app"
   setting to use instead.
+- **`aerospace-modifier.json`** — right Command acts as Ctrl+Option, the
+  modifier layer [AeroSpace](../aerospace/README.md) is bound to. One thumb on
+  one key instead of a two-key chord, and kitty keeps plain `alt`. Left Command
+  is untouched, so Cmd shortcuts still work; right Command loses its Cmd role.
 - **`.local/bin/kitty-open`** — the script that hotkey runs.
 
 Both rules are importable assets, not the live config — see
@@ -25,13 +29,15 @@ This symlinks:
 - `.config/karabiner/assets/complex_modifications/caps-lock.json` → a rule
   Karabiner can import
 - `.config/karabiner/assets/complex_modifications/kitty-hotkey.json` → likewise
+- `.config/karabiner/assets/complex_modifications/aerospace-modifier.json` →
+  likewise
 - `.local/bin/kitty-open` → `~/.local/bin/kitty-open`
 
 ## Enabling a rule
 
 An asset file is only a rule Karabiner can _import_ — importing copies it into
 `karabiner.json`, which is what the daemon actually reads. Stowing a rule does
-not switch it on. On a fresh machine, for each of the two rules:
+not switch it on. On a fresh machine, for each of the three rules:
 
 1. **GUI** — Karabiner-Elements → Complex Modifications → Add rule → enable it.
 2. **By hand** — append the rule object (the entries under `rules` in the asset
@@ -40,7 +46,8 @@ not switch it on. On a fresh machine, for each of the two rules:
    within a second; `~/.local/share/karabiner/log/console_user_server.log`
    confirms with `core_configuration is updated`.
 
-Both rules are already enabled on this machine.
+`caps-lock` and `kitty-hotkey` are already enabled on this machine;
+`aerospace-modifier` needs enabling once.
 
 **Karabiner-Elements must be running** for the hotkey to fire — it is a
 LaunchAgent, not a one-shot config. Check with `pgrep -fil Karabiner` —
