@@ -26,6 +26,20 @@ outer.bottom = 0
 outer.top = 0
 outer.right = 0
 
+# Workspaces 1-3 live on the built-in display, 4-9 on the external one. Each
+# value is a fallback list, first match wins: with no external screen attached
+# (or the lid closed) everything lands on the main display instead.
+[workspace-to-monitor-force-assignment]
+1 = ['built-in', 'main']
+2 = ['built-in', 'main']
+3 = ['built-in', 'main']
+4 = ['secondary', 'main']
+5 = ['secondary', 'main']
+6 = ['secondary', 'main']
+7 = ['secondary', 'main']
+8 = ['secondary', 'main']
+9 = ['secondary', 'main']
+
 # Tiling by default (the AeroSpace default). Apps that should stay floating get
 # a rule here; toggle any single window with ctrl+alt+f. Find an app's id with:
 #   osascript -e 'id of app "App Name"'
@@ -52,14 +66,19 @@ ctrl-alt-j = 'focus down'
 ctrl-alt-k = 'focus up'
 ctrl-alt-l = 'focus right'
 
-# Move window within the layout
-ctrl-alt-shift-h = 'move left'
-ctrl-alt-shift-j = 'move down'
-ctrl-alt-shift-k = 'move up'
-ctrl-alt-shift-l = 'move right'
+# Swap the focused window with its neighbour; focus follows the window.
+# (Restructuring moves live in layout mode: ctrl+alt+; below.)
+ctrl-alt-shift-h = 'swap --swap-focus left'
+ctrl-alt-shift-j = 'swap --swap-focus down'
+ctrl-alt-shift-k = 'swap --swap-focus up'
+ctrl-alt-shift-l = 'swap --swap-focus right'
+
+# Enter layout mode (release the chord first; Esc or Enter leaves it).
+ctrl-alt-semicolon = 'mode layout'
 
 # Layout
 ctrl-alt-f = 'layout floating tiling'
+ctrl-alt-z = 'fullscreen'
 ctrl-alt-slash = 'layout tiles horizontal vertical'
 ctrl-alt-comma = 'layout accordion horizontal vertical'
 ctrl-alt-minus = 'resize smart -50'
@@ -88,5 +107,43 @@ ctrl-alt-shift-7 = 'move-node-to-workspace 7'
 ctrl-alt-shift-8 = 'move-node-to-workspace 8'
 ctrl-alt-shift-9 = 'move-node-to-workspace 9'
 
+# Monitors ([ = previous, ] = next; wraps around, so with two screens either
+# key toggles). Shift also carries the focused window along.
+ctrl-alt-leftSquareBracket = 'focus-monitor --wrap-around prev'
+ctrl-alt-rightSquareBracket = 'focus-monitor --wrap-around next'
+ctrl-alt-shift-leftSquareBracket = 'move-node-to-monitor --focus-follows-window --wrap-around prev'
+ctrl-alt-shift-rightSquareBracket = 'move-node-to-monitor --focus-follows-window --wrap-around next'
+
 # Config
 ctrl-alt-shift-r = 'reload-config'
+
+# Layout mode: rarer layout surgery as single keys, so no awkward chords.
+# move and resize repeat until you leave; the one-shot actions exit by
+# themselves.
+[mode.layout.binding]
+# Move the window within the layout tree (change the shape, not just swap)
+h = 'move left'
+j = 'move down'
+k = 'move up'
+l = 'move right'
+
+# Join the focused window with its neighbour into a new group
+shift-h = ['join-with left', 'mode main']
+shift-j = ['join-with down', 'mode main']
+shift-k = ['join-with up', 'mode main']
+shift-l = ['join-with right', 'mode main']
+
+# Layout and cleanup
+slash = ['layout tiles horizontal vertical', 'mode main']
+comma = ['layout accordion horizontal vertical', 'mode main']
+b = ['balance-sizes', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+
+# Resize
+minus = 'resize smart -50'
+equal = 'resize smart +50'
+
+# Leave
+esc = 'mode main'
+enter = 'mode main'
+ctrl-alt-semicolon = 'mode main'
